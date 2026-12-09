@@ -27,3 +27,17 @@ export function appendDot(tokens) {
         return [...tokens.slice(0,-1),last+"."]
   }
 }
+
+export function appendOperator(tokens, operator) {
+  const last = tokens[tokens.length - 1];
+
+  if (last === undefined) {
+    return tokens;
+  } 
+  else if (isOperator(last)) {
+    return [...tokens.slice(0,-1), operator]
+  } 
+  else {
+   return [...tokens, operator]
+}
+}
