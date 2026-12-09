@@ -1,5 +1,6 @@
 export const OPERATORS=["+","-","*","/"];
 export const isOperator = (operator)=>OPERATORS.includes(operator);
+
 export function appendDigit(tokens, digit) {
   const last = tokens[tokens.length - 1];
 
@@ -12,5 +13,17 @@ export function appendDigit(tokens, digit) {
   } else {
     // آخری یک عدده: رقم به انتهاش می‌چسبه
     return [...tokens.slice(0, -1), last + digit];
+  }
+}
+
+export function appendDot(tokens) {
+  const last = tokens[tokens.length - 1];
+
+  if (last === undefined || isOperator(last)) {
+        return [...tokens,"0."]
+  } else if (last.includes(".")) {
+        return tokens
+  } else {
+        return [...tokens.slice(0,-1),last+"."]
   }
 }
