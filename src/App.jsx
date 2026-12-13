@@ -1,8 +1,9 @@
-import Keypad from "./components/Keypad"
+import Calculator  from "./components/Calculator";
 function App() {
   return (
- 
-  <Keypad/>
+    <>
+  <Calculator/>
+    </>
 )
   
 }

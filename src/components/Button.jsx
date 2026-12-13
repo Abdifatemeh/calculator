@@ -2,8 +2,8 @@
 //     "+","-","*","/","+/-","DEL","AC","=","1","2","3",
 //     "4","5","6","7","8","9","0","."
 // ]
-function Button ({label,Onclick}){
-   return <button className="btn" onClick={Onclick}>{label}</button>
+function Button ({label,onClick}){
+   return <button className="btn" onClick={onClick}>{label}</button>
 }
 // س چرا توی Keypad فلش لازمه ولی توی Button نه؟
 // توی Button: تابعی که از والد رسیده از قبل آماده است و نیازی به ورودی نداره. فقط تحویلش می‌دیم: onClick={onClick}.
