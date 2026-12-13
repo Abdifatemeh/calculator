@@ -15,8 +15,8 @@ function Calculator(){
         setText(text+key)
       }
     }
-  }
-  return(
+    }
+      return(
     <div className="calculator">
       <Display text ={text}/>
       <Keypad onKeyPress={handleKeyPress}/>

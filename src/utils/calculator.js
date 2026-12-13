@@ -1,43 +1,80 @@
-export const OPERATORS=["+","-","*","/"];
-export const isOperator = (operator)=>OPERATORS.includes(operator);
+import { renderMatches } from "react-router-dom";
 
-export function appendDigit(tokens, digit) {
-  const last = tokens[tokens.length - 1];
+export const OPERATORS = ["+","-","*","/"];
+// add digit to digit
 
-  if (last === undefined || isOperator(last)) {
-    // آرایه خالیه یا آخری عملگره: رقم یک توکن جدید می‌شه
-    return [...tokens, digit];
-  } else if (last === "0") {
-    // صفر اول نمی‌مونه: "0" با رقم جدید عوض می‌شه
-    return [...tokens.slice(0, -1), digit];
-  } else {
-    // آخری یک عدده: رقم به انتهاش می‌چسبه
-    return [...tokens.slice(0, -1), last + digit];
+export function addDigit(text,digit){
+  if (text==="0"){
+    return digit;
+  }
+  else if(text==="-0"){
+    return "-" + digit;
+  }
+  else{
+    return text +digit
+  }
+
+}
+
+//add Dot
+
+export function addDot(text){
+  if (text.includes(".")){
+    return text
+  }
+  else{
+    return text + '.'
   }
 }
 
-export function appendDot(tokens) {
-  const last = tokens[tokens.length - 1];
+//add toggleSign
 
-  if (last === undefined || isOperator(last)) {
-        return [...tokens,"0."]
-  } else if (last.includes(".")) {
-        return tokens
-  } else {
-        return [...tokens.slice(0,-1),last+"."]
+export function  toggleSign(text){
+   if(text.startwith("-")){
+     return text.slice(1);
+   }
+   else{
+    return "-"+ text
+   }
+}
+
+//delet last digit
+
+export function deleteLast(text){
+  if(text.length===0){
+    return "0"
+  }
+  else if(text.length===2 && text.startwith("-")){
+    return "0"
+  }
+  else{
+    return text.slice(0,-1);
   }
 }
 
-export function appendOperator(tokens, operator) {
-  const last = tokens[tokens.length - 1];
+//calculate
 
-  if (last === undefined) {
-    return tokens;
-  } 
-  else if (isOperator(last)) {
-    return [...tokens.slice(0,-1), operator]
-  } 
-  else {
-   return [...tokens, operator]
-}
+export function calculate(a, b, operator) {
+  const x = Number(a);
+  const y = Number(b);
+  let result;
+
+  if (operator === "+") {
+    result = x + y;
+  } else if (operator === "-") {
+    result = x - y;
+  } else if (operator === "*") {
+    result = x * y;
+  } else if (operator === "/") {
+    if (y === 0) {
+      return { error: "تقسیم بر صفر ممکن نیست" };
+    }
+    result = x / y;
+  } else {
+    return { error: "عملگر نامعتبر" };
+  }
+
+  if (!Number.isFinite(result)) {
+    return { error: "نتیجه نامعتبر است" };
+  }
 }
