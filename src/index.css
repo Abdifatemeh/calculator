@@ -1,0 +1,17 @@
+.btn{
+    background-color: rgb(115, 134, 128);
+    color: white;
+    font-size: medium;
+    padding:10px;
+    border-radius:8px;
+
+}
+.btn:hover{
+    background-color: rgb(59, 82, 75);
+}
+.keypad{
+    display:grid;
+    gap:5px;
+    grid-template-columns: repeat(4,minmax(60px,auto));
+   
+}
