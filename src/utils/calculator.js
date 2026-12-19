@@ -1,4 +1,4 @@
-import { renderMatches } from "react-router-dom";
+
 
 export const OPERATORS = ["+","-","*","/"];
 // add digit to digit
@@ -30,7 +30,7 @@ export function addDot(text){
 //add toggleSign
 
 export function  toggleSign(text){
-   if(text.startwith("-")){
+   if(text.startsWith("-")){
      return text.slice(1);
    }
    else{
@@ -44,7 +44,7 @@ export function deleteLast(text){
   if(text.length===0){
     return "0"
   }
-  else if(text.length===2 && text.startwith("-")){
+  else if(text.length===2 && text.starsWith("-")){
     return "0"
   }
   else{
@@ -77,4 +77,6 @@ export function calculate(a, b, operator) {
   if (!Number.isFinite(result)) {
     return { error: "نتیجه نامعتبر است" };
   }
+   result = Number(result.toPrecision(12));   // خط ۱: گرد کردن
+  return String(result);                     // خط ۲: برگردوندن نتیجه
 }
